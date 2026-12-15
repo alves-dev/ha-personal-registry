@@ -17,7 +17,7 @@ async def async_setup_entry(hass, entry):
     await manager.load()
     hass.data[DOMAIN]['manager'] = manager
     try:
-        await panel_custom.async_register_panel(hass, webcomponent_name='personal-registry-panel', frontend_url_path='personal-registry', module_url=f'/personal_registry/panel.js?v={INTEGRATION_VERSION}-1', sidebar_title='Personal Registry', sidebar_icon='mdi:card-account-details-outline', require_admin=True)
+        await panel_custom.async_register_panel(hass, webcomponent_name='personal-registry-panel', frontend_url_path='personal-registry', module_url=f'/personal_registry/panel.js?v={INTEGRATION_VERSION}-2', sidebar_title='Personal Registry', sidebar_icon='mdi:card-account-details-outline', require_admin=True)
         await hass.config_entries.async_forward_entry_setups(entry, ['sensor'])
     except Exception:
         hass.data[DOMAIN].pop('manager', None)

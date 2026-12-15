@@ -30,7 +30,7 @@ Campos sensíveis começam ocultos; revele-os individualmente para copiar seus v
 
 O armazenamento em `.storage/personal_registry` e as exportações JSON contêm dados **em texto puro**, incluindo campos sensíveis. O mascaramento é apenas visual; administradores podem acessar os dados pela API. Proteja backups e o diretório de configuração e use um cofre apropriado para senhas e chaves privadas. Sensores expõem apenas contagens, que podem ser registradas pelo Recorder e vistas por usuários com acesso às entidades.
 
-Exporte pelo painel antes de migrar ou remover a integração. A importação pode mesclar por ID ou substituir todos os registros. A remoção explícita da integração apaga seu armazenamento; recarregar ou desativar não apaga os dados.
+Exporte pelo painel para guardar uma cópia em JSON antes de remover a integração. A importação de arquivos não está disponível nesta versão; para restaurar dados, mantenha um backup completo do Home Assistant. A remoção explícita da integração apaga seu armazenamento; recarregar ou desativar não apaga os dados.
 
 ## Documentação técnica
 

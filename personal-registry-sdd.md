@@ -1,6 +1,8 @@
 # Personal Registry — Software Design Document (SDD)
 
-**Versão:** 1.0 | **Status:** aprovado para implementação | **Escopo:** V1
+**Versão:** 1.1 | **Status:** aprovado para implementação | **Escopo:** V1
+
+**Revisão de escopo:** a importação JSON foi retirada desta versão por decisão do proprietário. A exportação permanece disponível para consulta e cópia; restauração exige backup do Home Assistant.
 
 ## 1. Objetivo
 
@@ -33,7 +35,7 @@ Criar uma integração customizada para Home Assistant que centralize informaç�
 | RF09 | Pesquisar nome, descrição, chaves e valores não sensíveis na categoria atual. |
 | RF10 | Ocultar e revelar individualmente campos sensíveis. |
 | RF11 | Vincular opcionalmente pessoas a `person.*`. |
-| RF12 | Importar e exportar JSON completo. |
+| RF12 | Exportar JSON completo. |
 | RF13 | Confirmar exclusões definitivas. |
 | RF14 | Suportar temas claro/escuro e dispositivos móveis. |
 | RF15 | Duplicar registros. |
@@ -137,7 +139,7 @@ Registrar painel na sidebar, com ícone `mdi:card-account-details-outline`, tít
 ### 5.1 Tela principal
 
 - Abas Pessoas, Veículos e Imóveis, com contagem por categoria.
-- Barra de busca, seletor de ordenação, botão Novo registro e menu de importação/exportação.
+- Barra de busca, seletor de ordenação, botão Novo registro e ação de exportação.
 - Cards com nome, foto ou ícone, descrição opcional, expandir/recolher e menu editar/duplicar/excluir.
 - Informações em linhas chave-valor, links abaixo do valor, ações de copiar e revelar quando aplicável.
 - Desktop: apresentação tabular flexível; mobile: chave acima do valor quando necessário, sem scroll horizontal.
@@ -200,16 +202,11 @@ Carregar uma vez na inicialização. Ausência de arquivo significa coleção va
 
 Manter ordem manual normalizada por categoria e ordem de campos por registro. Mudar categoria move registro ao final da categoria de destino e exige remover vínculo incompatível. Preservar IDs existentes em edições; gerar IDs para novos elementos. Atualizar timestamps no backend. Usar `updated_at` esperado nas edições/exclusões para detectar conflito de edição; retornar erro de conflito e orientar recarregamento. Migrações futuras explícitas, testadas, sem reset automático.
 
-## 8. Importação e exportação
+## 8. Exportação
 
 Exportar JSON UTF-8 com `schema_version: 1` e todos os registros, inclusive dados sensíveis, IDs, datas, links e ordenação. Nome `personal_registry_YYYY-MM-DD.json`. Download pelo navegador após aviso de texto puro. Não incluir preferências locais nem estado de revelação.
 
-Importar arquivo JSON local pelo painel, com seleção de modo e resumo antes da confirmação:
-
-- **Mesclar (padrão):** adicionar IDs novos e substituir integralmente registros com mesmo UUID. Não deduplicar por nome. Preservar registros ausentes do arquivo. Novos registros entram ao final da categoria respeitando ordem relativa do arquivo; registros existentes mantêm posição quando categoria não muda.
-- **Substituir:** trocar toda a coleção, inclusive se vazia; confirmação explícita destacando perda dos registros atuais. Respeitar ordem do arquivo.
-
-Validar integralmente versão, tipos, UUIDs, duplicidades de IDs, categorias, datas, URLs e vínculos antes de persistir. Entidade de pessoa inexistente pode ser importada como vínculo indisponível. Rejeitar versões desconhecidas. Operação atômica: nenhum dado parcial em caso de erro. Exibir contagens de adicionados, atualizados e removidos, sem valores pessoais. Oferecer exportação antes de substituir. Limitar arquivo a 5 MiB como padrão inicial e respeitar limites do WebSocket do HA.
+A importação JSON não faz parte desta versão. Para restaurar dados, usar um backup completo do Home Assistant.
 
 ## 9. API WebSocket
 
@@ -223,10 +220,9 @@ Todos os comandos exigem administrador. Usar schemas de validação compatíveis
 | update | id, record completo, expected_updated_at | record atualizado |
 | delete | id, expected_updated_at | confirmação |
 | reorder | category, record_ids (lista completa) | ordem persistida |
-| import | mode, data | contagens da operação |
 | export | nenhuma | documento de exportação |
 
-`create` também atende duplicação; campos e links novos podem omitir IDs. `update` preserva IDs pertencentes ao registro, rejeitando IDs indevidos ou duplicados. Não criar endpoints separados para campos/links. `reorder` valida que a lista contém exatamente os registros atuais da categoria, sem duplicatas. Erros estáveis: `invalid_data`, `not_found`, `conflict`, `unsupported_version`, `storage_error`; usar erro nativo de autorização quando disponível. Não ecoar payloads inválidos.
+`create` também atende duplicação; campos e links novos podem omitir IDs. `update` preserva IDs pertencentes ao registro, rejeitando IDs indevidos ou duplicados. Não criar endpoints separados para campos/links. `reorder` valida que a lista contém exatamente os registros atuais da categoria, sem duplicatas. Erros estáveis: `invalid_data`, `not_found`, `conflict`, `storage_error`; usar erro nativo de autorização quando disponível. Não ecoar payloads inválidos.
 
 Após mutações, atualizar a lista no painel; ao retornar à tela, recarregar. Não exigir sincronização em tempo real entre abas na V1.
 
@@ -303,10 +299,7 @@ O agente deve verificar APIs atuais de registro de painel, recursos estáticos, 
 | Vínculo person | Foto/nome conforme regras; remoção da entidade não remove registro |
 | Usuário não admin | Painel indisponível e todos os comandos de dados negados |
 | URL inválida / XSS | Entrada rejeitada ou renderizada como texto inofensivo |
-| Exportar e reimportar | Round-trip preserva conteúdo e IDs |
-| Importar inválido | Nenhuma alteração, inclusive em modo substituir |
-| Importar mesclando | Atualiza por UUID e preserva registros não importados |
-| Importar substituindo | Exige confirmação e substitui coleção integralmente |
+| Exportar | JSON preserva conteúdo, IDs e ordenação |
 | Falha de escrita | Estado e sensores anteriores preservados |
 | Edição concorrente | Atualização obsoleta rejeitada |
 | Excluir | Confirmação, remoção definitiva e contagens corretas |
@@ -322,10 +315,10 @@ Testes Python com pytest e fixtures HA, mocks de Store e testes WebSocket autent
 3. API WebSocket, autorização e sensores.
 4. Painel, navegação, cards, busca e editor responsivo.
 5. Vínculo person, campos sensíveis, duplicação, sugestões, ordenação e preferências.
-6. Importação/exportação, tratamento de erros e testes de segurança.
+6. Exportação, tratamento de erros e testes de segurança.
 7. Build distribuível, documentação de instalação/uso, revisão de aceite e release inicial.
 
-Cada etapa deve entregar código funcional e testes; não deixar funcionalidades da V1 como TODO. Não executar deploy na instância pessoal nem importar dados reais sem autorização. README deve explicar instalação HACS, configuração, uso, armazenamento, segurança, backup, importação/exportação e remoção.
+Cada etapa deve entregar código funcional e testes; não deixar funcionalidades da V1 como TODO. Não executar deploy na instância pessoal nem importar dados reais sem autorização. README deve explicar instalação HACS, configuração, uso, armazenamento, segurança, backup, exportação e remoção.
 
 ## 14. Fora do escopo / backlog
 
@@ -339,4 +332,4 @@ Cada etapa deve entregar código funcional e testes; não deixar funcionalidades
 
 ## 15. Decisões complementares adotadas neste SDD
 
-As definições principais foram aprovadas pelo proprietário. Para eliminar ambiguidades de implementação, este documento assume: preferências locais por navegador; cards novos recolhidos; duplicação via rascunho com vínculo de pessoa limpo e aviso de cópia sensível; ocultação de links sensíveis; mesclagem por UUID com preservação da ordem manual existente; limite inicial de importação de 5 MiB; instância única; controle de concorrência por timestamp; remoção explícita da integração apaga o Store. Essas decisões são revisáveis antes da implementação. Versão mínima do HA e licença ainda precisam ser verificadas/definidas pelo agente conforme o ambiente e padrão do proprietário.
+As definições principais foram aprovadas pelo proprietário. Para eliminar ambiguidades de implementação, este documento assume: preferências locais por navegador; cards novos recolhidos; duplicação via rascunho com vínculo de pessoa limpo e aviso de cópia sensível; ocultação de links sensíveis; instância única; controle de concorrência por timestamp; remoção explícita da integração apaga o Store. Essas decisões são revisáveis antes da implementação. Versão mínima do HA e licença ainda precisam ser verificadas/definidas pelo agente conforme o ambiente e padrão do proprietário.
