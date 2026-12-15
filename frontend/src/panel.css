@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  min-height: 100%;
+  color: var(--primary-text-color);
+  background: var(--primary-background-color);
+  font-family: var(--paper-font-body1_-_font-family, Roboto, sans-serif);
+  --registry-radius: var(--ha-card-border-radius, 16px);
+  --registry-border: var(--ha-card-border-color, var(--divider-color));
+}
+*, *::before, *::after { box-sizing: border-box; }
+main { max-width: 1160px; margin: 0 auto; padding: 40px 32px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+.heading { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.heading-icon, .record-icon { display: grid; place-items: center; flex: none; color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 12%, var(--card-background-color)); }
+.heading-icon { width: 52px; height: 52px; border-radius: 16px; --mdc-icon-size: 27px; }
+.heading h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; }
+.heading p { margin: 6px 0 0; color: var(--secondary-text-color); font-size: .9rem; }
+.header-actions, .bar, .tabs, .row, .actions, .cardhead, .field-actions, .import-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+button, input, select, textarea { font: inherit; color: var(--primary-text-color); }
+button, .file-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 9px 14px; border: 1px solid var(--registry-border); border-radius: 10px; background: var(--card-background-color); cursor: pointer; font-size: .875rem; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s, color .15s; }
+button:hover:not(:disabled), .file-button:hover { border-color: var(--primary-color); color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 6%, var(--card-background-color)); }
+button:disabled { opacity: .38; cursor: default; }
+button.primary { background: var(--primary-color); color: var(--text-primary-color, white); border-color: var(--primary-color); }
+button.primary:hover:not(:disabled) { background: var(--dark-primary-color, var(--primary-color)); color: var(--text-primary-color, white); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .file-button:focus-within { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.file-button { position: relative; overflow: hidden; margin: 0; min-width: 0; }
+.file-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+button ha-icon, .file-button ha-icon { --mdc-icon-size: 18px; }
+.tabs { gap: 4px; border-bottom: 1px solid var(--divider-color); }
+.tabs button { position: relative; gap: 9px; padding: 13px 16px 15px; min-height: 48px; color: var(--secondary-text-color); background: transparent; border: 0; border-radius: 0; }
+.tabs button:hover:not(:disabled) { background: transparent; color: var(--primary-color); }
+.tabs button[aria-selected="true"] { color: var(--primary-color); }
+.tabs button[aria-selected="true"]::after { content: ''; position: absolute; height: 3px; bottom: -1px; left: 12px; right: 12px; border-radius: 3px 3px 0 0; background: var(--primary-color); }
+.count { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--secondary-background-color, var(--primary-background-color)); color: var(--secondary-text-color); font-size: .75rem; text-align: center; }
+.tabs [aria-selected="true"] .count { background: color-mix(in srgb, var(--primary-color) 15%, var(--card-background-color)); color: var(--primary-color); }
+.bar { margin: 22px 0; gap: 12px; }
+.search-box { display: flex; align-items: center; flex: 1 1 240px; min-width: 0; padding: 0 13px; border: 1px solid var(--registry-border); border-radius: 10px; background: var(--card-background-color); color: var(--secondary-text-color); }
+.search-box:focus-within { border-color: var(--primary-color); }
+.search-box ha-icon { --mdc-icon-size: 20px; flex: none; }
+input:not([type="checkbox"]), select, textarea { min-width: 0; min-height: 42px; padding: 10px 12px; border: 1px solid var(--registry-border); border-radius: 10px; background: var(--card-background-color); }
+.search-box input { flex: 1; width: 100%; border: 0; background: transparent; outline: none; }
+.search-box input:focus-visible { outline: none; }
+select { cursor: pointer; }
+article, section.editor, .import, .empty-state { background: var(--card-background-color); border: 1px solid var(--registry-border); border-radius: var(--registry-radius); box-shadow: var(--ha-card-box-shadow, none); }
+article { padding: 20px 22px; margin: 12px 0; }
+.cardhead { gap: 10px; }
+.record-icon, .avatar { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; }
+.record-title { flex: 1 1 150px; min-width: 0; }
+.cardhead h2 { margin: 0; overflow-wrap: anywhere; font-size: 1.05rem; line-height: 1.3; font-weight: 650; }
+.cardhead button { min-height: 36px; padding: 7px 11px; }
+.cardhead button.icon-button { width: 36px; padding: 0; }
+.record-description { margin: 10px 0 0 56px; color: var(--secondary-text-color); line-height: 1.5; overflow-wrap: anywhere; }
+.field { display: grid; grid-template-columns: minmax(120px, 23%) minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px 0; border-top: 1px solid var(--divider-color); }
+.fields { margin-top: 18px; }
+.field strong { color: var(--secondary-text-color); font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.field-actions { justify-content: flex-end; }
+.field-actions button { min-height: 34px; padding: 6px 10px; }
+.value { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.links:empty { display: none; }
+a { color: var(--primary-color); overflow-wrap: anywhere; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.editor, .import { padding: 24px; margin: 16px 0; }
+.editor h2, .import h2 { margin: 0 0 20px; font-size: 1.25rem; }
+.editor h3 { margin: 28px 0 12px; }
+.editor h4 { margin: 18px 0 8px; color: var(--secondary-text-color); }
+label:not(.file-button) { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; flex: 1 1 150px; min-width: 0; color: var(--secondary-text-color); font-size: .875rem; font-weight: 600; }
+textarea { min-height: 85px; resize: vertical; }
+.group { border: 1px solid var(--divider-color); border-radius: 12px; padding: 16px; margin: 12px 0; }
+label.check { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+input[type="checkbox"] { accent-color: var(--primary-color); width: 17px; height: 17px; }
+.actions { padding-top: 20px; margin-top: 24px; border-top: 1px solid var(--divider-color); }
+.notice { padding: 12px 16px; margin-bottom: 16px; border-radius: 10px; background: color-mix(in srgb, var(--primary-color) 10%, var(--card-background-color)); color: var(--primary-text-color); }
+.empty-state { display: grid; justify-items: center; gap: 10px; padding: 48px 20px; color: var(--secondary-text-color); text-align: center; }
+.empty-state ha-icon { --mdc-icon-size: 34px; color: var(--primary-color); }
+small { color: var(--secondary-text-color); }
+@media (max-width: 700px) {
+  main { padding: 24px 16px 48px; }
+  header { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .header-actions { width: 100%; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .tabs button { flex: 1 0 auto; padding-inline: 10px; }
+  article { padding: 16px; }
+  .cardhead { gap: 8px; }
+  .cardhead h2 { font-size: 1rem; }
+  .cardhead button { flex: 0 0 auto; }
+  .record-description { margin-left: 0; }
+  .field { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .field-actions { justify-content: flex-start; }
+  .editor, .import { padding: 16px; }
+}
+@media (max-width: 400px) {
+  main { padding-inline: 12px; }
+  .heading-icon { width: 44px; height: 44px; }
+  .heading h1 { font-size: 1.35rem; }
+  .header-actions button, .header-actions .file-button { flex: 1 1 auto; }
+  .bar select { flex: 1 1 100%; }
+}

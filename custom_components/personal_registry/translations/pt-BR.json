@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Personal Registry","description":"Configure seu registro pessoal."}},"abort":{"already_configured":"Personal Registry já está configurado."}},"entity":{"sensor":{"person":{"name":"Pessoas"},"vehicle":{"name":"Veículos"},"property":{"name":"Imóveis"},"total":{"name":"Total"}}}}

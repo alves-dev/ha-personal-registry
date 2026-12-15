@@ -1,0 +1,1 @@
+{"domain":"personal_registry","name":"Personal Registry","version":"2026.12.0","documentation":"https://github.com/alves-dev/ha-personal-registry","issue_tracker":"https://github.com/alves-dev/ha-personal-registry/issues","codeowners":["@alves-dev"],"config_flow":true,"integration_type":"service","iot_class":"local_push","categories":["helpers"]}
