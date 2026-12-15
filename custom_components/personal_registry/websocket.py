@@ -1,10 +1,9 @@
 """Admin-only websocket commands."""
-import json
 import voluptuous as vol
 from homeassistant.components import websocket_api
 from .const import DOMAIN, CATEGORIES
 from .manager import Conflict, NotFound, StorageError
-from .models import InvalidData, UnsupportedVersion
+from .models import InvalidData
 
 async def execute(hass, connection, msg):
     manager = hass.data[DOMAIN].get('manager')
@@ -20,11 +19,7 @@ async def execute(hass, connection, msg):
         elif command == 'delete': await manager.delete(msg['record_id'], msg['expected_updated_at']); result = {}
         elif command == 'reorder': await manager.reorder(msg['category'], msg['record_ids']); result = {}
         elif command == 'export': result = {'schema_version': 1, 'records': manager.records}
-        else:
-            if len(json.dumps(msg['data'], ensure_ascii=False).encode('utf-8')) > 5 * 1024 * 1024: raise InvalidData('File too large')
-            result = await manager.import_data(msg['mode'], msg['data'])
         connection.send_result(msg['id'], result)
-    except UnsupportedVersion: connection.send_error(msg['id'], 'unsupported_version', 'Unsupported schema version')
     except InvalidData: connection.send_error(msg['id'], 'invalid_data', 'Invalid data')
     except NotFound: connection.send_error(msg['id'], 'not_found', 'Record not found')
     except Conflict: connection.send_error(msg['id'], 'conflict', 'Record changed; reload and try again')
@@ -38,7 +33,6 @@ def register(hass):
       'update': {vol.Required('record_id'): str, vol.Required('record'): dict, vol.Required('expected_updated_at'): str},
       'delete': {vol.Required('record_id'): str, vol.Required('expected_updated_at'): str},
       'reorder': {vol.Required('category'): vol.In(CATEGORIES), vol.Required('record_ids'): [str]},
-      'import': {vol.Required('mode'): vol.In(('merge', 'replace')), vol.Required('data'): dict},
       'export': {},
     }
     for name, schema in schemas.items():

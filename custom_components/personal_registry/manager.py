@@ -83,25 +83,3 @@ class Manager:
             if category not in CATEGORIES or len(ids) != len(current) or set(ids) != {r["id"] for r in current}: raise InvalidData("Invalid order")
             for index, rid in enumerate(ids): self.get(rid, items)["order"] = index
         await self.change(op)
-
-    async def import_data(self, mode, data):
-        incoming = document(data)
-        if mode not in ("merge", "replace"): raise InvalidData("Invalid mode")
-        def op(items):
-            before = {r["id"]: r for r in items}
-            incoming_ids = {r["id"] for r in incoming}
-            counts = {"added": len(incoming_ids - before.keys()), "updated": len(incoming_ids & before.keys()), "removed": len(before.keys() - incoming_ids) if mode == "replace" else 0}
-            if mode == "replace":
-                items[:] = sorted(incoming, key=lambda r: r["order"])
-            else:
-                for item in sorted(incoming, key=lambda r: r["order"]):
-                    old = before.get(item["id"])
-                    if old:
-                        items.remove(old)
-                    if old and old["category"] == item["category"]:
-                        item["order"] = old["order"]
-                    else:
-                        item["order"] = max((r["order"] for r in items if r["category"] == item["category"]), default=-1) + 1
-                    items.append(item)
-            return counts
-        return await self.change(op)

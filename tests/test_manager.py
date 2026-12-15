@@ -32,16 +32,6 @@ async def test_failed_save_is_atomic():
     with pytest.raises(StorageError): await manager.create(sample())
     assert manager.records == before == store.data['records']
 
-async def test_import_atomic_and_merge():
-    manager = Manager(Store()); old = await manager.create(sample())
-    incoming = copy.deepcopy(old); incoming['name'] = 'Imported'
-    result = await manager.import_data('merge', {'schema_version': 1, 'records': [incoming]})
-    assert result == {'added': 0, 'updated': 1, 'removed': 0}
-    before = copy.deepcopy(manager.records)
-    incoming['fields'][0]['links'][0]['url'] = 'javascript:alert(1)'
-    with pytest.raises(InvalidData): await manager.import_data('replace', {'schema_version': 1, 'records': [incoming]})
-    assert manager.records == before
-
 async def test_reorder_and_identifier_validation():
     manager = Manager(Store()); first = await manager.create(sample()); second = await manager.create(sample())
     await manager.reorder('person', [second['id'], first['id']])
@@ -52,3 +42,30 @@ async def test_reorder_and_identifier_validation():
 
 def test_invalid_document_rejected():
     with pytest.raises(InvalidData): document({'schema_version': 1, 'records': [{'name':'x'}]})
+
+@pytest.mark.parametrize('person_id', [False, 123, 'person.Invalid', 'person.', 'person.bad id', 'sensor.valid'])
+async def test_invalid_person_entity_rejected(person_id):
+    manager = Manager(Store())
+    data = sample()
+    data['person_entity_id'] = person_id
+    with pytest.raises(InvalidData):
+        await manager.create(data)
+    assert manager.records == []
+
+async def test_person_entity_and_fields_survive_reload():
+    store = Store()
+    manager = Manager(store)
+    data = sample()
+    data['person_entity_id'] = 'person.example_2'
+    created = await manager.create(data)
+    restored = Manager(store)
+    await restored.load()
+    assert restored.records == [created]
+
+@pytest.mark.parametrize('icon', [False, 123, []])
+async def test_invalid_icon_type_rejected(icon):
+    manager = Manager(Store())
+    data = sample()
+    data['icon'] = icon
+    with pytest.raises(InvalidData):
+        await manager.create(data)

@@ -1,5 +1,6 @@
 """Strict validation for registry documents."""
 from datetime import datetime, timezone
+import re
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 from .const import CATEGORIES
@@ -58,8 +59,10 @@ def record(data, *, imported=False, existing=None):
     category = data.get("category")
     if category not in CATEGORIES:
         raise InvalidData("Invalid category")
-    person = data.get("person_entity_id") or None
-    if person is not None and (category != "person" or not isinstance(person, str) or not person.startswith("person.") or len(person) <= 7):
+    person = data.get("person_entity_id")
+    if person == "":
+        person = None
+    if person is not None and (category != "person" or not isinstance(person, str) or re.fullmatch(r"person\.[a-z0-9_]+", person) is None):
         raise InvalidData("Invalid person entity")
     fields = data.get("fields", [])
     if not isinstance(fields, list):
@@ -108,7 +111,7 @@ def record(data, *, imported=False, existing=None):
         order = existing["order"] if existing else 0
     if rid in ids:
         raise InvalidData("Duplicate identifier")
-    return {"id":rid,"name":string(data.get("name"),True),"category":category,"description":string(data.get("description", "")),"icon":string(data["icon"]) if data.get("icon") else None,"image_url":url(data.get("image_url"), True),"person_entity_id":person,"fields":result_fields,"order":order,"created_at":created,"updated_at":updated}
+    return {"id":rid,"name":string(data.get("name"),True),"category":category,"description":string(data.get("description", "")),"icon":string(data["icon"]) if data.get("icon") is not None and data.get("icon") != "" else None,"image_url":url(data.get("image_url"), True),"person_entity_id":person,"fields":result_fields,"order":order,"created_at":created,"updated_at":updated}
 
 def document(data):
     if not isinstance(data, dict) or type(data.get("schema_version")) is not int:

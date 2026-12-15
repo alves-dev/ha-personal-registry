@@ -15,17 +15,15 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .heading-icon { width: 52px; height: 52px; border-radius: 16px; --mdc-icon-size: 27px; }
 .heading h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; font-weight: 700; letter-spacing: -.035em; }
 .heading p { margin: 6px 0 0; color: var(--secondary-text-color); font-size: .9rem; }
-.header-actions, .bar, .tabs, .row, .actions, .cardhead, .field-actions, .import-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.header-actions, .bar, .tabs, .row, .actions, .cardhead, .field-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 button, input, select, textarea { font: inherit; color: var(--primary-text-color); }
-button, .file-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 9px 14px; border: 1px solid var(--registry-border); border-radius: 10px; background: var(--card-background-color); cursor: pointer; font-size: .875rem; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s, color .15s; }
-button:hover:not(:disabled), .file-button:hover { border-color: var(--primary-color); color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 6%, var(--card-background-color)); }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 9px 14px; border: 1px solid var(--registry-border); border-radius: 10px; background: var(--card-background-color); cursor: pointer; font-size: .875rem; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s, color .15s; }
+button:hover:not(:disabled) { border-color: var(--primary-color); color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 6%, var(--card-background-color)); }
 button:disabled { opacity: .38; cursor: default; }
 button.primary { background: var(--primary-color); color: var(--text-primary-color, white); border-color: var(--primary-color); }
 button.primary:hover:not(:disabled) { background: var(--dark-primary-color, var(--primary-color)); color: var(--text-primary-color, white); }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .file-button:focus-within { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-.file-button { position: relative; overflow: hidden; margin: 0; min-width: 0; }
-.file-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-button ha-icon, .file-button ha-icon { --mdc-icon-size: 18px; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+button ha-icon { --mdc-icon-size: 18px; }
 .tabs { gap: 4px; border-bottom: 1px solid var(--divider-color); }
 .tabs button { position: relative; gap: 9px; padding: 13px 16px 15px; min-height: 48px; color: var(--secondary-text-color); background: transparent; border: 0; border-radius: 0; }
 .tabs button:hover:not(:disabled) { background: transparent; color: var(--primary-color); }
@@ -41,7 +39,7 @@ input:not([type="checkbox"]), select, textarea { min-width: 0; min-height: 42px;
 .search-box input { flex: 1; width: 100%; border: 0; background: transparent; outline: none; }
 .search-box input:focus-visible { outline: none; }
 select { cursor: pointer; }
-article, section.editor, .import, .empty-state { background: var(--card-background-color); border: 1px solid var(--registry-border); border-radius: var(--registry-radius); box-shadow: var(--ha-card-box-shadow, none); }
+article, section.editor, .empty-state { background: var(--card-background-color); border: 1px solid var(--registry-border); border-radius: var(--registry-radius); box-shadow: var(--ha-card-box-shadow, none); }
 article { padding: 20px 22px; margin: 12px 0; }
 .cardhead { gap: 10px; }
 .record-icon, .avatar { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; }
@@ -60,11 +58,11 @@ article { padding: 20px 22px; margin: 12px 0; }
 .links:empty { display: none; }
 a { color: var(--primary-color); overflow-wrap: anywhere; text-decoration: none; }
 a:hover { text-decoration: underline; }
-.editor, .import { padding: 24px; margin: 16px 0; }
-.editor h2, .import h2 { margin: 0 0 20px; font-size: 1.25rem; }
+.editor { padding: 24px; margin: 16px 0; }
+.editor h2 { margin: 0 0 20px; font-size: 1.25rem; }
 .editor h3 { margin: 28px 0 12px; }
 .editor h4 { margin: 18px 0 8px; color: var(--secondary-text-color); }
-label:not(.file-button) { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; flex: 1 1 150px; min-width: 0; color: var(--secondary-text-color); font-size: .875rem; font-weight: 600; }
+label { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; flex: 1 1 150px; min-width: 0; color: var(--secondary-text-color); font-size: .875rem; font-weight: 600; }
 textarea { min-height: 85px; resize: vertical; }
 .group { border: 1px solid var(--divider-color); border-radius: 12px; padding: 16px; margin: 12px 0; }
 label.check { display: flex; flex-direction: row; align-items: center; gap: 8px; }
@@ -87,12 +85,12 @@ small { color: var(--secondary-text-color); }
   .record-description { margin-left: 0; }
   .field { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .field-actions { justify-content: flex-start; }
-  .editor, .import { padding: 16px; }
+  .editor { padding: 16px; }
 }
 @media (max-width: 400px) {
   main { padding-inline: 12px; }
   .heading-icon { width: 44px; height: 44px; }
   .heading h1 { font-size: 1.35rem; }
-  .header-actions button, .header-actions .file-button { flex: 1 1 auto; }
+  .header-actions button { flex: 1 1 auto; }
   .bar select { flex: 1 1 100%; }
 }
