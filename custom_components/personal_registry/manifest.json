@@ -1,4 +1,6 @@
 {
+  "domain": "personal_registry",
+  "name": "Personal Registry",
   "categories": [
     "helpers"
   ],
@@ -12,10 +14,8 @@
     "lovelace"
   ],
   "documentation": "https://github.com/alves-dev/ha-personal-registry",
-  "domain": "personal_registry",
   "integration_type": "service",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/alves-dev/ha-personal-registry/issues",
-  "name": "Personal Registry",
   "version": "2026.12.1"
 }
