@@ -1,6 +1,6 @@
 # Personal Registry
 
-![Version](https://img.shields.io/badge/Version-2026.12.0-41BDF5?style=flat-square)
+![Version](https://img.shields.io/badge/Version-2026.12.1-41BDF5?style=flat-square)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-41BDF5?logo=homeassistant)
 ![Marketplace](https://img.shields.io/badge/Marketplace-Custom%20Repository-18BC9C?style=flat-square)
 [![Quality Gate](https://sonar.alves-dev.com/api/project_badges/measure?project=ha-personal-registry&metric=alert_status)](https://sonar.alves-dev.com/dashboard?id=ha-personal-registry)
@@ -23,6 +23,17 @@ Adicione o repositório personalizado ao Marketplace, instale Personal Registry 
 ## Configuração e uso
 
 Em **Configurações → Dispositivos e serviços**, adicione Personal Registry. Abra o painel na barra lateral usando uma conta administradora. Escolha uma categoria e crie registros; os botões de setas ajustam a ordem manual. A busca ignora valores sensíveis. O modo alfabético não altera a ordem manual. A expansão dos cartões é lembrada localmente no navegador.
+
+### Card Lovelace
+
+O recurso JavaScript do card é carregado automaticamente pela integração após a atualização/reinicialização do Home Assistant. Depois, adicione um card manual com `type: custom:personal-registry-card`; o editor visual permite selecionar o registro. Exemplo:
+
+```yaml
+type: custom:personal-registry-card
+record_id: UUID_DO_REGISTRO
+```
+
+O card exibe a imagem ou o ícone do registro, nome, descrição e campos não sensíveis. O acesso aos dados continua protegido pelo WebSocket administrativo da integração. O cache do recurso é desabilitado para que novas versões sejam carregadas automaticamente.
 
 Campos sensíveis começam ocultos; revele-os individualmente para copiar seus valores ou acessar seus links. A duplicação abre um rascunho com os valores copiados e sem vínculo de pessoa. As alterações só são salvas ao confirmar o formulário. URLs de imagens remotas são carregadas pelo navegador.
 
