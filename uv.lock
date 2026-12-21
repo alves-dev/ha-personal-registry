@@ -124,7 +124,7 @@ wheels = [
 
 [[package]]
 name = "ha-personal-registry"
-version = "2026.12.0"
+version = "2026.12.1"
 source = { virtual = "." }
 
 [package.dev-dependencies]
